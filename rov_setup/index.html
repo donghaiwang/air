@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>ROV Mode - AirSim</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "ROV Mode";
+        var mkdocs_page_input_path = "rov_setup.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> AirSim
+        </a>
+        <div class="version">
+          master
+        </div><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">Home</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../CHANGELOG/">Changelog</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Building AirSim</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../use_precompiled/">Download Binaries</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../build_windows/">Build on Windows</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../build_linux/">Build on Linux</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../build_macos/">Build on macOS</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../docker_ubuntu/">Docker on Linux</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../azure/">AirSim on Azure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_custenv/">Custom Unreal Environment</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../Unity/">AirSim with Unity</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../custom_unity_environments/">Custom Unity Environment</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unity_api_support/">Unity APIs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../build_faq/">FAQ</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Using AirSim</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../apis/">Core APIs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../image_apis/">Image APIs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../apis_cpp/">C++ APIs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../api_docs/html/">API Reference Docs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../dev_workflow/">Development Workflow</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../settings/">Settings</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../camera_views/">Camera Views</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../using_car/">Car Mode</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="./">ROV Mode</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-overview-and-physics-model">1. Overview and Physics Model</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-prerequisites">2. Prerequisites</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-configuration-settingsjson">3. Configuration (settings.json)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#31-example-configuration">3.1 Example Configuration</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#32-configuration-file-locations">3.2 Configuration File Locations</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-building-and-running-blocks-project">4. Building and Running (Blocks Project)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#step-1-build-the-plugin">Step 1: Build the plugin</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#step-2-launch-the-simulation">Step 2: Launch the simulation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-python-api-verification">5. Python API Verification</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#step-1-install-python-client">Step 1: Install Python client</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#step-2-run-verification-script">Step 2: Run verification script</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#step-3-expected-output">Step 3: Expected output</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-troubleshooting">6. Troubleshooting</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../remote_control/">Remote Control</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../xbox_controller/">XBox Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../steering_wheel_installation/">Steering Wheel</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../multi_vehicle/">Multiple Vehicles</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="#">Sensors</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../sensors/">Sensors</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lidar/">LIDAR</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../distance_sensor/">Distance Sensor</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../InfraredCamera/">Infrared Camera</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../airsim_ros_pkgs/">ROS: AirSim ROS Wrapper</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../airsim_tutorial_pkgs/">ROS: AirSim Tutorial Packages</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../gazebo_drone/">Import Gazebo models</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../retexturing/">Domain Randomization</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../meshes/">Mesh Vertex Buffers</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../playback/">Playing Logs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../voxel_grid/">Voxel Grid Generator</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../event_sim/">Event camera</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Design</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../design/">Architecture</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../code_structure/">Code Structure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../adding_new_apis/">Adding new APIs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modify_recording_data/">Modifying Recording Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../coding_guidelines/">Coding Guidelines</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../flight_controller/">Flight Controller</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../simple_flight/">Simple Flight</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../hello_drone/">Hello Drone</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">External Flight Controllers</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="#">MavLink and PX4</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../px4_setup/">PX4 Setup for AirSim</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../px4_sitl/">PX4 in SITL</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../px4_sitl_wsl2/">PX4 SITL with WSL 2</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../px4_lockstep/">PX4 Lockstep</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../px4_multi_vehicle/">PX4 Multi-vehicle in SITL</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://youtu.be/1oY8Qu5maQQ">AirSim with Pixhawk</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://youtu.be/HNWdYrtw3f0">PX4 Setup with AirSim</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://www.youtube.com/watch?v=d_FyjKDWQfc&feature=youtu.be">Debugging Attitude Estimation</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://github.com/Microsoft/AirSim/wiki/Intercepting-MavLink-messages">Intercepting MavLink Messages</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://github.com/Microsoft/AirSim/wiki/Rapid-Descent-on-PX4-drones">Rapid Descent on PX4 Drones</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../px4_build/">Building PX4</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../px4_logging/">PX4/MavLink Logging</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../log_viewer/">MavLink LogViewer</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mavlinkcom/">MavLinkCom</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../mavlinkcom_mocap/">MavLink MoCap</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="#">ArduPilot</a>
+    <ul>
+                <li class="toctree-l2"><a class="" href="https://ardupilot.org/dev/docs/building-the-code.html">ArduPilot SITL Setup</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://ardupilot.org/dev/docs/sitl-with-airsim.html">AirSim & ArduPilot</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Upgrading</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_upgrade/">Upgrading Unreal</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../upgrade_apis/">Upgrading APIs</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../upgrade_settings/">Upgrading Settings</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Contributed Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../reinforcement_learning/">Reinforcement Learning</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://www.youtube.com/watch?v=y09VbdQWvQY">Using Environments from Marketplace</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://github.com/simondlevy/AirSimTensorFlow">Simple Collision Avoidance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://aka.ms/AutonomousDrivingCookbook">Autonomous Driving on Azure</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://github.com/Microsoft/AirSim/wiki/hexacopter">Building Hexacopter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://github.com/Microsoft/AirSim/wiki/moveOnPath-demo">Moving on Path Demo</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../point_clouds/">Building Point Clouds</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../drone_survey/">Surveying Using Drone</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../orbit/">Orbit Trajectory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://youtu.be/Bp86WiLUC80">Importing a custom multirotor mesh</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../object_detection/">Object Detection</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://youtu.be/ZonkdMcwXH4">AirSim with MAVROS and PX4</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Misc</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../custom_drone/">AirSim on Real Drones</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cmake_linux/">Installing cmake on Linux</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../hard_drive/">Tips for Busy HDD</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pfm/">pfm format</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_proj/">Setting up Unreal Environment</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_blocks/">Blocks Environment</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../who_is_using/">Who is Using AirSim</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../working_with_plugin_contents/">Working with UE Plugin Contents</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://github.com/Microsoft/AirSim/wiki/technion">Formula Student Technion Self-drive</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Support</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq/">FAQ</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../SUPPORT/">Support</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../create_issue/">Create Issue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTING/">Contribute</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">AirSim</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Using AirSim</li>
+      <li class="breadcrumb-item active">ROV Mode</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/microsoft/airsim/edit/master/docs/rov_setup.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="underwater-remotely-operated-vehicle-rov-setup-and-verification-guide-ue-426">Underwater Remotely Operated Vehicle (ROV) Setup and Verification Guide (UE 4.26)<a class="headerlink" href="#underwater-remotely-operated-vehicle-rov-setup-and-verification-guide-ue-426" title="Permanent link">#</a></h1>
+<p>This document describes how to configure, build, and run the underwater remotely operated vehicle (ROV) simulation in AirSim, and how to verify automated control using the Python API.</p>
+<hr />
+<h2 id="1-overview-and-physics-model">1. Overview and Physics Model<a class="headerlink" href="#1-overview-and-physics-model" title="Permanent link">#</a></h2>
+<p>AirSim provides vehicle support for underwater and marine robotics (ROVs / AUVs), inspired by UNav-Sim dynamics (defaulting to the BlueROV2 Heavy 8-thruster architecture):
+* <strong>Hydrodynamics &amp; Physics Model</strong>: Implemented in <code>AirLib/include/vehicles/rov/</code>, providing full 6-DOF marine dynamics:
+  * Fluid buoyancy (computed from water density <span class="arithmatex">\(\rho = 1028\,\text{kg/m}^3\)</span> and vehicle displacement volume);
+  * Non-linear fluid drag, quadratic damping, and restoring moments (buoyancy vs. gravity centers);
+  * 8-thruster spatial force allocation via a thruster mixer matrix.
+* <strong>Firmware (<code>rov_simple</code>)</strong>: Provides onboard depth holding, attitude leveling, and body-frame velocity control.
+* <strong>Unreal Engine Rendering</strong>: Integrated via native C++ class <code>ARovPawn</code>, supporting 5 onboard camera mounts (front right, front left, front center, back center, bottom) and animated thruster rotation.</p>
+<hr />
+<h2 id="2-prerequisites">2. Prerequisites<a class="headerlink" href="#2-prerequisites" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Operating System</strong>: Windows 10/11 64-bit or Linux (Ubuntu 20.04 / 22.04)</li>
+<li><strong>Unreal Engine</strong>: Unreal Engine 4.26</li>
+<li><strong>Compiler Toolchain</strong>:</li>
+<li>Windows: Visual Studio 2019 (MSVC v142 C++ build tools)</li>
+<li>Linux: GCC 9 / Clang 11+, CMake 3.19+</li>
+<li><strong>Python Environment</strong>: Python 3.8 ~ 3.11 (<code>msgpack-rpc-python</code>, <code>numpy</code>)</li>
+</ul>
+<hr />
+<h2 id="3-configuration-settingsjson">3. Configuration (<code>settings.json</code>)<a class="headerlink" href="#3-configuration-settingsjson" title="Permanent link">#</a></h2>
+<p>To run AirSim in ROV mode, configure your <code>settings.json</code> accordingly.</p>
+<h3 id="31-example-configuration">3.1 Example Configuration<a class="headerlink" href="#31-example-configuration" title="Permanent link">#</a></h3>
+<pre class="highlight"><code class="language-json">{
+  "SeeDocsAt": "https://github.com/Microsoft/AirSim/blob/master/docs/settings.md",
+  "SettingsVersion": 1.2,
+  "SimMode": "Rov",
+  "ClockSpeed": 1,
+  "PawnPaths": {
+    "DefaultQuadrotor": {"PawnBP": "Class'/AirSim/Blueprints/BP_FlyingPawn.BP_FlyingPawn_C'"},
+    "DefaultRov": {"PawnBP": "Class'/Script/AirSim.RovPawn'"},
+    "DefaultComputerVision": {"PawnBP": "Class'/AirSim/Blueprints/BP_ComputerVisionPawn.BP_ComputerVisionPawn_C'"}
+  },
+  "Vehicles": {
+    "RovSimple": {
+      "VehicleType": "RovSimple",
+      "DefaultVehicleState": "Armed",
+      "PawnPath": "DefaultRov",
+      "EnableCollisions": true,
+      "AllowAPIAlways": true,
+      "RC": {
+        "RemoteControlID": 0,
+        "AllowAPIWhenDisconnected": false
+      },
+      "Cameras": {
+        "front_center_custom": {
+          "CaptureSettings": [
+            {
+              "PublishToRos": 1,
+              "ImageType": 0,
+              "FOV_Degrees": 90,
+              "Width": 1280,
+              "Height": 720
+            }
+          ],
+          "X": 0.50, "Y": 0.00, "Z": 0.00,
+          "Pitch": 0.0, "Roll": 0.0, "Yaw": 0.0
+        }
+      }
+    }
+  }
+}</code></pre>
+<h3 id="32-configuration-file-locations">3.2 Configuration File Locations<a class="headerlink" href="#32-configuration-file-locations" title="Permanent link">#</a></h3>
+<p>AirSim searches for <code>settings.json</code> in the following order:
+1. Command line argument: <code>-settings="path/to/settings.json"</code>
+2. Unreal project root directory (e.g. <code>Unreal/Environments/Blocks/settings.json</code>)
+3. User Documents directory: <code>~/Documents/AirSim/settings.json</code> (<code>C:\Users\&lt;username&gt;\Documents\AirSim\settings.json</code> on Windows)</p>
+<hr />
+<h2 id="4-building-and-running-blocks-project">4. Building and Running (Blocks Project)<a class="headerlink" href="#4-building-and-running-blocks-project" title="Permanent link">#</a></h2>
+<p>Using the built-in <code>Blocks</code> project as an example:</p>
+<h3 id="step-1-build-the-plugin">Step 1: Build the plugin<a class="headerlink" href="#step-1-build-the-plugin" title="Permanent link">#</a></h3>
+<p>In the <code>air</code> root directory:
+* <strong>Windows</strong>:
+  <pre class="highlight"><code class="language-cmd">build.cmd</code></pre>
+* Sync the plugin to the <code>Blocks</code> environment:
+  <pre class="highlight"><code class="language-cmd">cd Unreal\Environments\Blocks
+update_from_git.bat</code></pre></p>
+<h3 id="step-2-launch-the-simulation">Step 2: Launch the simulation<a class="headerlink" href="#step-2-launch-the-simulation" title="Permanent link">#</a></h3>
+<ul>
+<li>Open <code>Unreal/Environments/Blocks/Blocks.uproject</code> in Unreal Engine 4.26;</li>
+<li>Click the <strong>Play</strong> button in the editor toolbar;</li>
+<li>The ROV will spawn in the viewport. The log outputs:
+  <pre class="highlight"><code class="language-text">LogTemp: StartupModule: AirSim plugin
+LogTemp: ARovPawn: Loaded ROV mesh from /AirSim/Models/RoV/...
+LogTemp: RovSimple
+LogTemp: SimModeWorldRov: Api server started on port 41451</code></pre></li>
+</ul>
+<hr />
+<h2 id="5-python-api-verification">5. Python API Verification<a class="headerlink" href="#5-python-api-verification" title="Permanent link">#</a></h2>
+<p>While the simulation is running:</p>
+<h3 id="step-1-install-python-client">Step 1: Install Python client<a class="headerlink" href="#step-1-install-python-client" title="Permanent link">#</a></h3>
+<pre class="highlight"><code class="language-bash">cd PythonClient
+pip install -e .</code></pre>
+<h3 id="step-2-run-verification-script">Step 2: Run verification script<a class="headerlink" href="#step-2-run-verification-script" title="Permanent link">#</a></h3>
+<pre class="highlight"><code class="language-bash">python PythonClient/rov/hello_rov.py</code></pre>
+<h3 id="step-3-expected-output">Step 3: Expected output<a class="headerlink" href="#step-3-expected-output" title="Permanent link">#</a></h3>
+<pre class="highlight"><code class="language-text">Connecting to AirSim ROV...
+Connected!
+Client Ver:1 (Min Req: 1)
+Server Ver:1 (Min Req: 1)
+
+Arming the ROV...
+
+ROV State:
+  Kinematics Position: x=0.00, y=0.00, z=0.00
+  Kinematics Orientation: w=1.00, x=0.00, y=0.00, z=0.00
+  Linear Velocity: vx=0.00, vy=0.00, vz=0.00
+
+IMU Data:
+  Linear Acceleration: (0.00, 0.00, -9.81) m/s^2
+  Angular Velocity: (0.00, 0.00, 0.00) rad/s
+
+Barometer (Depth) Data:
+  Altitude: 0.00 m
+  Pressure: 101325.0 Pa
+
+Magnetometer Data:
+  Magnetic Field: (0.21, 0.02, 0.42) Gauss
+
+Moving ROV by velocity in body frame (forward 0.5 m/s, dive 0.2 m/s for 3s)...
+Updated ROV Position: x=1.48, y=0.00, z=0.59
+
+Hovering...
+Disarming and resetting...
+Done!</code></pre>
+<hr />
+<h2 id="6-troubleshooting">6. Troubleshooting<a class="headerlink" href="#6-troubleshooting" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Connection refused on port 41451</strong>:</li>
+<li>Ensure the Unreal simulation is actively running (Play mode).</li>
+<li>Check that <code>"SimMode": "Rov"</code> is specified in <code>settings.json</code>.</li>
+<li><strong>Vehicle not spawning or mesh missing</strong>:</li>
+<li>Verify that <code>PawnPaths</code> in <code>settings.json</code> contains <code>"DefaultRov": {"PawnBP": "Class'/Script/AirSim.RovPawn'"}</code>.</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../using_car/" class="btn btn-neutral float-left" title="Car Mode"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../remote_control/" class="btn btn-neutral float-right" title="Remote Control">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright &copy; 2021 Microsoft Research</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/microsoft/airsim" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../using_car/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../remote_control/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
